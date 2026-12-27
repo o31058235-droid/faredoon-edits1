@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="ps">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<title>FAREDOON EDITS</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080808;color:white;
+ font-family:Arial,sans-serif;padding-bottom:75px
+}
+header{
+ background:#111;padding:20px;text-align:center;
+ color:#d4af37;font-size:23px;font-weight:bold;
+ border-bottom:1px solid #d4af37
+}
+.tabs{
+ display:flex;justify-content:space-around;
+ padding:15px;background:#151515
+}
+.tabs span{color:#d4af37;font-weight:bold}
+.welcome{text-align:center;padding:35px 15px}
+h2{color:#d4af37}
+.post{
+ margin:15px;background:#171717;
+ padding:20px;border-radius:14px;
+ border:1px solid #333
+}
+.post p{color:#ccc}
+button{
+ background:#d4af37;color:black;
+ border:0;padding:12px 20px;
+ border-radius:8px;font-weight:bold;
+ cursor:pointer
+}
+input{
+ width:100%;padding:12px;margin:10px 0;
+ border-radius:8px;border:1px solid #d4af37;
+ background:#222;color:white
+}
+.bottom{
+ position:fixed;bottom:0;left:0;right:0;
+ display:flex;justify-content:space-around;
+ background:#111;padding:17px 5px;
+ border-top:1px solid #d4af37
+}
+.bottom a{color:#d4af37;text-decoration:none}
+.hidden{display:none}
+</style>
+</head>
+<body>
+
+<header>FAREDOON EDITS 👑</header>
+
+<div class="tabs">
+<span>For You</span>
+<span>Following</span>
+</div>
+
+<section id="home">
+<div class="welcome">
+<h2>WELCOME TO FAREDOON EDITS</h2>
+<p>CREATE • SHARE • CONNECT</p>
+</div>
+
+<div class="post">
+<h3>🎬 Welcome!</h3>
+<p>زموږ ټولنیزې شبکې ته ښه راغلاست!</p>
+<button onclick="show('upload')">Upload Video</button>
+</div>
+<div id="videos"></div>
+</section>
+
+<section id="upload" class="hidden">
+<div class="post">
+<h2>Upload Video</h2>
+<input type="file" id="video" accept="video/*,image/*">
+<input type="text" id="caption" placeholder="Write a caption...">
+<button onclick="uploadVideo()">Publish</button>
+</div>
+</section>
+
+<section id="profile" class="hidden">
+<div class="post">
+<h2>My Profile</h2>
+<p>FAREDOON EDITS USER</p>
+<p>Welcome to your profile.</p>
+</div>
+</section>
+
+<section id="search" class="hidden">
+<div class="post">
+<h2>Search</h2>
+<input placeholder="Search users...">
+</div>
+</section>
+
+<nav class="bottom">
+<a href="#" onclick="show('home')">🏠 Home</a>
+<a href="#" onclick="show('search')">🔍 Search</a>
+<a href="#" onclick="show('upload')">➕ Upload</a>
+<a href="#" onclick="show('profile')">👤 Profile</a>
+</nav>
+
+<script>
+function show(id){
+ document.querySelectorAll('body > section').forEach(s=>{
+ s.classList.add('hidden');
+ });
+ document.getElementById(id).classList.remove('hidden');
+}
+function uploadVideo(){
+ const file=document.getElementById('video').files[0];
+ const caption=document.getElementById('caption').value;
+ if(!file){alert('Please select a video or photo');return;}
+ const url=URL.createObjectURL(file);
+ const post=document.createElement('div');
+ post.className='post';
+ const media=document.createElement(file.type.startsWith('video/')?'video':'img');
+ media.src=url;
+ media.style.width='100%';
+ media.style.borderRadius='10px';
+ if(media.tagName==='VIDEO')media.controls=true;
+ const text=document.createElement('p');
+ text.textContent=caption;
+ post.append(media,text);
+ document.getElementById('videos').prepend(post);
+ show('home');
+}
+</script>
+
+</body>
+</html>
